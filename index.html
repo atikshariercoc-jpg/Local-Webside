@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efat Art | Video Downloader</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+                                                 background: white; /* Deep black background */
+            overflow: hidden;
+            color: #fff;
+        }
+        /* Animated Pink Glow Background */
+        .glow-bg {
+            position: absolute;
+            width: 7000px;
+            height: 4000px;
+            background:pink;
+            filter: blur(120px);
+            border-radius: 100%;
+            z-index: -1;
+            animation: move 12s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+        /* Glassmorphism Container */
+        .container {
+            width: 90%;
+            max-width: 450px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        /* Input Styling */
+        .input-group {
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            outline: none;
+            color: #fff;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #ff1493;
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.3);
+        }
+        /* Luxury Button */
+        .download-btn {
+            width: 100%;
+            padding: 15px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+        .download-btn:hover {
+            background: #ff1493;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+            transform: translateY(-2px);
+        }
+        /* Platform Icons */
+        .platforms {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            opacity: 0.6;
+        }
+        .platforms span {
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+        /* Status Message */
+        #status {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <h1>Downloader Pro</h1>
+        <p>Premium Video Link Extractor</p>
+        <div class="input-group">
+            <input type="text" id="videoUrl" placeholder="Paste link here (YT, FB, Insta)...">
+        </div>
+         <button class="download-btn" onclick="processDownload()">DownloadNow</button>
+        <div id="status"></div>
+        <div class="platforms">
+            <span>YouTube</span>
+            <span>Facebook</span>
+            <span>Instagram</span>
+        </div>
+    </div>
+    <script>
+        function processDownload() {
+            const url = document.getElementById('videoUrl').value;
+            const status = document.getElementById('status');
+            if (!url) {
+                status.style.color = "#ff4d4d";
+                status.innerText = "Please paste a URL first!";
+                return;
+            }
+            status.style.color = "#ff1493";
+            status.innerText = "Analyzing link...";
+            // Logic to connect to your Python/yt-dlp backend would go here
+            console.log("Fetching: " + url);
+            
+            // Simulation of success
+            setTimeout(() => {
+                status.style.color = "#4dff88";
+                status.innerText = "Link successfully processed!";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
